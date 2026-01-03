@@ -133,11 +133,13 @@ class ASRService:
                 f"请确认模型已正确下载"
             )
 
-        # 离线识别配置
+        # 离线识别配置 - SenseVoice 需要 model, language, use_itn 参数
         config = sherpa_onnx.OfflineRecognizerConfig(
             model_config=sherpa_onnx.OfflineModelConfig(
                 sense_voice=sherpa_onnx.OfflineSenseVoiceModelConfig(
                     model=model_file,
+                    language="auto",  # 自动检测语言
+                    use_itn=False,    # 不使用 ITN
                 ),
                 tokens=str(tokens_file),
                 num_threads=self.num_threads,

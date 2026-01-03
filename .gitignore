@@ -39,10 +39,13 @@ env/
 .DS_Store
 Thumbs.db
 
-# Models (large files)
+# Models (large files) - ignore all model files
+models/**/*.onnx
+models/**/*.txt
+models/**/README.md
+models/**/lang.json
 models/*.tar.bz2
 models/*.zip
 models/*.gz
 # Keep the model directory structure but ignore large model files
 # Users can download models using download_models.py
-# models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/*.onnx
