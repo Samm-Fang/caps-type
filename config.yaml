@@ -1,0 +1,67 @@
+# 语音输入配置文件
+
+# 全局快捷键设置
+hotkey: "win+h"
+# 备选快捷键（如果 win+h 无法劫持）
+# hotkey: "ctrl+shift+space"
+# hotkey: "f9"
+
+# 模型设置
+model:
+  # 识别模型类型: sense_voice
+  type: "sense_voice"
+
+  # 模型路径（留空则自动查找 models/ 目录）
+  # 下载后会自动识别: models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09
+  path: ""
+
+  # 推理线程数（建议设置为 CPU 核心数的一半）
+  threads: 4
+
+  # 计算设备: cpu, cuda
+  device: "cpu"
+
+  # 批处理大小（流式识别时建议为 1）
+  batch_size: 1
+
+# 音频设置
+audio:
+  # 采样率（SenseVoice 要求 16000）
+  sample_rate: 16000
+
+  # 声道数（1 = 单声道）
+  channels: 1
+
+  # 音频块大小（ samples）
+  chunk_size: 1024
+
+  # VAD（语音活动检测）阈值（0.0 - 1.0）
+  # 越高越严格，越低越灵敏
+  vad_threshold: 0.5
+
+  # 静音检测时长（毫秒）
+  # 超过此时长没有检测到语音则自动停止
+  silence_duration: 1500
+
+  # 最小录音时长（毫秒）
+  min_duration: 500
+
+# 输出设置
+output:
+  # 识别完成后自动模拟回车键
+  auto_submit: false
+
+  # 模拟键盘输入的延迟（秒）
+  # 过快可能导致某些应用丢失字符
+  typing_delay: 0.01
+
+  # 是否在识别时显示通知
+  show_notification: true
+
+  # 日志设置
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# 图标设置
+app:
+  icon: "icon.ico"  # 应用图标路径
+  name: "语音输入"   # 应用名称

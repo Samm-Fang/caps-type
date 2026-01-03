@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models (large files)
+models/*.tar.bz2
+models/*.zip
+models/*.gz
+# Keep the model directory structure but ignore large model files
+# Users can download models using download_models.py
+# models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/*.onnx

@@ -1,0 +1,21 @@
+# 核心依赖
+sherpa-onnx>=1.10.0
+onnxruntime>=1.17.0
+numpy>=1.24.0
+sounddevice>=0.4.6
+
+# 快捷键与输入模拟
+keyboard>=0.13.5
+pyautogui>=0.9.54
+
+# 系统托盘
+pystray>=0.19.5
+Pillow>=10.0.0
+
+# 配置与工具
+PyYAML>=6.0.1
+requests>=2.31.0
+tqdm>=4.66.0
+
+# 可选：GPU 加速
+# onnxruntime-gpu>=1.17.0  # 取消注释以使用 GPU
