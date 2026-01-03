@@ -60,9 +60,9 @@ class ConfigGUI:
 
         # 快捷键
         ttk.Label(config_frame, text="快捷键:").grid(row=row, column=0, sticky=tk.W, pady=5)
-        self.hotkey_var = tk.StringVar(value=self.config.get('hotkey', 'win+shift+h'))
+        self.hotkey_var = tk.StringVar(value=self.config.get('hotkey', 'ctrl+win+h'))
         hotkey_combo = ttk.Combobox(config_frame, textvariable=self.hotkey_var, width=20)
-        hotkey_combo['values'] = ['win+shift+h', 'win+h', 'ctrl+shift+space', 'f9', 'f10']
+        hotkey_combo['values'] = ['ctrl+win+h', 'win+shift+h', 'win+h', 'ctrl+shift+space', 'f9', 'f10']
         hotkey_combo.grid(row=row, column=1, sticky=(tk.W, tk.E), pady=5)
         row += 1
 

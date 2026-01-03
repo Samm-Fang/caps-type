@@ -23,7 +23,7 @@ def load_config(config_file: str = "config.yaml") -> dict:
     if not config_path.exists():
         # 创建默认配置
         default_config = {
-            'hotkey': 'win+shift+h',
+            'hotkey': 'ctrl+win+h',
             'model': {
                 'type': 'sense_voice',
                 'path': '',
