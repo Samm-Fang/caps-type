@@ -13,6 +13,7 @@ from src.audio import AudioRecorder
 from src.asr import ASRService, find_sense_voice_model
 from src.output import KeyboardOutput, NotificationManager
 from src.tray import SystemTray
+from src.gui import show_config_gui
 
 
 def load_config(config_file: str = "config.yaml") -> dict:
@@ -22,7 +23,7 @@ def load_config(config_file: str = "config.yaml") -> dict:
     if not config_path.exists():
         # 创建默认配置
         default_config = {
-            'hotkey': 'win+h',
+            'hotkey': 'win+shift+h',
             'model': {
                 'type': 'sense_voice',
                 'path': '',
@@ -240,8 +241,21 @@ class VoiceInputApp:
 
 def main():
     """主函数"""
+    import argparse
+
+    # 解析命令行参数
+    parser = argparse.ArgumentParser(description="CapsType - 语音输入工具")
+    parser.add_argument('--config', action='store_true', help='打开配置界面')
+    parser.add_argument('--no-gui', action='store_true', help='不显示 GUI，直接运行')
+    args = parser.parse_args()
+
     # 加载配置
     config = load_config()
+
+    # 如果请求配置界面
+    if args.config:
+        show_config_gui()
+        return
 
     # 设置日志
     setup_logging(config['output']['log_level'])

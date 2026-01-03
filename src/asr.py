@@ -171,10 +171,8 @@ class ASRService:
             # 执行识别
             self.recognizer.decode_stream(stream)
 
-            # 获取结果
-            result = self.recognizer.get_result(stream)
-
-            text = result.text.strip()
+            # 获取结果 - stream.result 是属性，不是方法
+            text = stream.result.text.strip()
             if text:
                 logger.info(f"识别结果: {text}")
             else:

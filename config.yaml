@@ -1,7 +1,7 @@
 # 语音输入配置文件
 
 # 全局快捷键设置
-hotkey: "win+h"
+hotkey: "win+shift+h"
 # 备选快捷键（如果 win+h 无法劫持）
 # hotkey: "ctrl+shift+space"
 # hotkey: "f9"
