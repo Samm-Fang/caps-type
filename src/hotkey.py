@@ -61,9 +61,13 @@ class HotkeyManager:
             raise
 
     def start(self):
-        """启动快捷键监听"""
+        """启动快捷键监听（阻塞）"""
         logger.info(f"快捷键监听已启动，按 {self.hotkey_str} 开始/停止录音")
-        # keyboard.add_hotkey 是阻塞的，我们在主线程处理
+        # keyboard.wait() 是阻塞的，会一直等待直到程序退出
+        try:
+            keyboard.wait()
+        except KeyboardInterrupt:
+            pass
 
     def stop(self):
         """停止快捷键监听"""

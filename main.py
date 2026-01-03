@@ -264,7 +264,7 @@ def main():
         print("\n" + "=" * 60)
         sys.exit(1)
 
-    print(f"✓ 找到模型: {model_dir}")
+    print(f"[OK] 找到模型: {model_dir}")
 
     # 创建并运行应用
     app = VoiceInputApp(config)

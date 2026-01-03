@@ -133,23 +133,16 @@ class ASRService:
                 f"请确认模型已正确下载"
             )
 
-        # 离线识别配置 - SenseVoice 需要 model, language, use_itn 参数
-        config = sherpa_onnx.OfflineRecognizerConfig(
-            model_config=sherpa_onnx.OfflineModelConfig(
-                sense_voice=sherpa_onnx.OfflineSenseVoiceModelConfig(
-                    model=model_file,
-                    language="auto",  # 自动检测语言
-                    use_itn=False,    # 不使用 ITN
-                ),
-                tokens=str(tokens_file),
-                num_threads=self.num_threads,
-                provider=self.device,
-                debug=False,
-            ),
-            decoding_method="greedy_search",
+        # 使用工厂方法创建 SenseVoice 识别器
+        self.recognizer = sherpa_onnx.OfflineRecognizer.from_sense_voice(
+            model=model_file,
+            tokens=str(tokens_file),
+            num_threads=self.num_threads,
+            provider=self.device,
+            language="auto",  # 自动检测语言
+            use_itn=False,    # 不使用 ITN
+            debug=False,
         )
-
-        self.recognizer = sherpa_onnx.OfflineRecognizer(config)
         logger.info(f"SenseVoice 模型加载成功: {model_file}")
 
     def recognize(self, audio: np.ndarray, sample_rate: int = 16000) -> Optional[str]:
